@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NEXUS VAULT — Gaming File Share</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Orbitron + Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ===== SCANLINE OVERLAY ===== -->
+  <div class="scanlines"></div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">NEXUS<span class="accent">VAULT</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#" class="nav-link active">VAULT</a>
+      <a href="#" class="nav-link">NETWORK</a>
+      <a href="#" class="nav-link">INTEL</a>
+    </div>
+    <div class="nav-status">
+      <span class="status-dot"></span>
+      <span class="status-text">ONLINE</span>
+    </div>
+  </nav>
+
+  <!-- ===== HERO HUD ===== -->
+  <section class="hero-hud">
+    <div class="hud-corner tl"></div>
+    <div class="hud-corner tr"></div>
+    <div class="hud-corner bl"></div>
+    <div class="hud-corner br"></div>
+    <h1 class="hero-title">SECURE FILE <span class="neon-text">TRANSFER</span></h1>
+    <p class="hero-sub">MILITARY-GRADE ENCRYPTION · INSTANT DEPLOY · ZERO TRACE</p>
+    <div class="stat-bar">
+      <div class="stat"><span class="stat-val" id="stat-files">0</span><span class="stat-label">FILES</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-val" id="stat-size">0 B</span><span class="stat-label">STORED</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-val">∞</span><span class="stat-label">BANDWIDTH</span></div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-grid">
+
+    <!-- Upload Panel -->
+    <section class="panel upload-panel">
+      <div class="panel-header">
+        <span class="panel-icon">⬆</span>
+        <h2 class="panel-title">UPLOAD MODULE</h2>
+        <div class="panel-line"></div>
+      </div>
+
+      <div class="drop-zone" id="drop-zone">
+        <div class="drop-inner">
+          <div class="drop-hex">
+            <svg viewBox="0 0 100 115" class="hex-svg">
+              <polygon points="50,5 95,27.5 95,87.5 50,110 5,87.5 5,27.5" class="hex-bg"/>
+              <polygon points="50,5 95,27.5 95,87.5 50,110 5,87.5 5,27.5" class="hex-border"/>
+            </svg>
+            <span class="drop-hex-icon">⬆</span>
+          </div>
+          <p class="drop-title">DROP FILES HERE</p>
+          <p class="drop-sub">or click to select from your system</p>
+          <button class="btn-pick" id="btn-pick" onclick="document.getElementById('file-input').click()">
+            <span class="btn-glow"></span>
+            SELECT FILES
+          </button>
+          <input type="file" id="file-input" multiple hidden />
+        </div>
+        <div class="drop-grid-lines"></div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap" id="progress-wrap" style="display:none">
+        <div class="progress-label">
+          <span id="progress-filename">UPLOADING...</span>
+          <span id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-pulse"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- File Vault Panel -->
+    <section class="panel vault-panel">
+      <div class="panel-header">
+        <span class="panel-icon">◈</span>
+        <h2 class="panel-title">FILE VAULT</h2>
+        <div class="panel-line"></div>
+        <button class="btn-clear" id="btn-clear" onclick="clearAllFiles()">PURGE ALL</button>
+      </div>
+
+      <div class="file-list" id="file-list">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">◈</div>
+          <p>VAULT EMPTY</p>
+          <p class="empty-sub">Upload files to begin secure transfer</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARE MODAL ===== -->
+  <div class="modal-overlay" id="share-modal" style="display:none">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>SHARE LINK GENERATED</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="link-box">
+          <span id="share-link-text"></span>
+          <button class="btn-copy" onclick="copyLink()">COPY</button>
+        </div>
+        <p class="modal-note">⚠ LINK EXPIRES IN 24H · HANDLE WITH CARE</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== LOADING SPINNER OVERLAY ===== -->
+  <div class="spinner-overlay" id="spinner-overlay" style="display:none">
+    <div class="spinner-ring"></div>
+    <p class="spinner-text">PROCESSING...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
